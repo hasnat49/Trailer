@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Blend of Raag</title>
+        <style>
+            body {
+  margin: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+  display: flex;
+  justify-content: center;
+  height: 100vh;
+  align-items: center;
+  background-color: black;
+}
+
+.main-container {
+  max-width: 550px;
+  padding: 10px;
+}
+
+.main-container img {
+  max-width: 100%;
+  margin-bottom: 15px;
+  border-radius: 10px;
+}
+
+.main-container h1 {
+  color: white;
+  font-weight: 500;
+}
+
+.main-container p {
+  color: white;
+  margin: 15px 0;
+}
+
+.btn {
+  background-color: white;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.btn:hover {
+  background-color: orange;
+}
+
+.trailer-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: black;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 1;
+  transition: opacity 0.7s;
+}
+
+.active.trailer-container {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.trailer-container video {
+  position: relative;
+  max-width: 900px;
+  outline: none;
+}
+
+@media (max-width: 991px) {
+  .trailer-container video {
+    max-width: 90%;
+  }
+}
+
+.close-icon {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  color: white;
+  cursor: pointer;
+}
+        </style>
+    </head>
+    <body>
+        <div class="main-container">
+            <img
+            src="blend.jpg" alt="blend of raag"/>
+       <h1>BLEND OF RAAG | Indian Classical Mashup Trilogy Finale | @SagarSwarup x @SunixThakor</h1>
+  <p>This is the final chapter of our Indian Classical Mashup Trilogy — Soul of Raag, Power of Raag, and now Blend of Raag.
+Created by Sunix Thakor & Sagar Swarup, this mashup brings together the roots of Indian classical music with a fresh and cinematic experience.</p>
+<button class="btn">Watch Now</button>
+    </div>
+    <div class="trailer-container active">
+        <video src="BLEND OF RAAG _ Indian Classical Mashup Trilogy Finale _ @SagarSwarup x @SunixThakor.mp4" controls="true"></video>
+        <i class="fas fa-times fa-2x close-icon"></i>
+    </div>
+    <script>
+        const btnEl = document.querySelector(".btn");
+        const closeIconEl = document.querySelector(".close-icon");
+        const trailerContainerEl = document.querySelector(".trailer-container");
+        const videoEl = document.querySelector("video");
+        
+        btnEl.addEventListener("click", () => {
+            trailerContainerEl.classList.remove("active");
+        });
+
+        closeIconEl.addEventListener("click", () => {
+            trailerContainerEl.classList.add("active");
+            videoEl.pause();
+            videoEl.currentTime = 0;
+        });
+    </script>
+    </body>
+</html>
